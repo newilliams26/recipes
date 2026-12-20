@@ -1,0 +1,1 @@
+Keep website files in site/. Run site commands, builds and tests from the recipes root with ./sandbox COMMAND [ARGS...]. It starts in site/. Keep the site usable offline. Do not loosen the sandbox to get around a failed build.
