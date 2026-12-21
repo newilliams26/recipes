@@ -1,0 +1,44 @@
+* {box-sizing:border-box}
+:root {--red:#95261e; --line:#d9d1c3; background:#fcf9f1; color:#292622; font:16px/1.55 system-ui}
+body {max-width:1140px; margin:auto; padding:22px 5% 60px; overflow-wrap:anywhere}
+header,nav,.remember,footer {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+header,footer {justify-content:space-between}
+header {border-bottom:3px double #39332e; padding-bottom:18px}
+a,.eyebrow,h3,li::marker {color:var(--red)}
+#brand {font:bold 30px Georgia; letter-spacing:-1.5px; text-decoration:none}
+#login {max-width:390px; margin:clamp(40px,10vh,112px) auto}
+.eyebrow,h3 {font:bold 12px system-ui; text-transform:uppercase; letter-spacing:.12em}
+h1,h2,.card strong {font-family:Georgia,serif; line-height:1.1; letter-spacing:-.035em}
+h1 {font-size:clamp(36px,5vw,58px); margin:28px 0 22px}
+#login h1 {margin-top:10px}
+h2 {font-size:28px; margin:24px 0 14px}
+label {display:block; font-size:15px; font-weight:600; margin-bottom:18px}
+input,select,button,.card {font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; padding:10px 13px; max-width:100%}
+input:not([type=checkbox]),.primary {width:100%; font-size:16px}
+input:not([type=checkbox]) {display:block; background:#fffefa; margin-top:5px; font-weight:400}
+.remember {font-weight:400; gap:6px}
+input[type=checkbox] {accent-color:var(--red); width:18px; height:18px; margin:0}
+button,select {cursor:pointer}
+button:hover,select:hover,.card:hover {border-color:currentColor}
+.primary {background:var(--red); color:white; font-weight:600}
+button:disabled {opacity:.65}
+#message {color:var(--red); min-height:1.5em}
+nav,footer {font-size:14px; color:#686055}
+nav {margin:12px 0 22px}
+#grid,.columns {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.card {display:flex; flex-direction:column; text-decoration:none; padding:18px; background:#fffdf7; border-top:2px solid var(--red); gap:16px}
+.card:hover {color:var(--red)}
+.card strong {font-size:clamp(23px,2.4vw,29px)}
+footer {margin-top:auto; padding-top:12px; border-top:1px solid var(--line)}
+#detail {margin-top:24px}
+.meta {border-block:1px solid var(--line); padding:14px 0}
+.columns {grid-template-columns:2fr 3fr; gap:6%}
+ul,ol {padding:0; margin:0}
+ul {list-style:none}
+ol {margin-left:2em}
+li {padding:12px 0; border-bottom:1px solid var(--line); white-space:pre-line}
+li::marker {font-weight:bold}
+.notes {background:#f3eee2; padding:8px 18px; margin-top:22px; white-space:pre-line}
+@media(max-width:850px){#grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#grid,.columns {grid-template-columns:1fr; gap:12px} nav {gap:6px} select {padding:10px 6px} #brand {font-size:26px}}
+[hidden] {display:none!important}
