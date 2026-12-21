@@ -1,14 +1,14 @@
 # Recipe Box
 
-**Status — Revised design awaiting review.** The offline mockup is in `site/review.html`. The static demo is unchanged. The public GitHub repository, cloud services and new app have not been set up.
+**Status — Cookbook browsing.** The public repository and Supabase database are set up. The Next.js app includes sign-in, search, collections, sorting, recipe details and offline samples.
 
-**Resume here.** Review the grid and recipe detail at full width and phone width with the owner. Apply feedback before replacing the demo or implementing the app. The mockup uses fictional recipes and saves nothing.
+**Resume here.** Verify the new build on desktop and mobile, including live sign-in and offline samples. Review the design before deployment.
 
 ## Product decisions
 
 Recipe Box is a private cookbook for one person, synchronized between phone and computer. The source code will be public. Personal recipes and notes stay private. Use NYT Cooking as inspiration for a focused cooking experience.
 
-- **Visual direction** — Warm ivory, charcoal and deep red. Elegant serif headings, readable sans-serif controls, fine dividers and generous spacing. No photos or image placeholders.
+- **Visual direction** — Warm ivory, charcoal and deep red. Use Zalando Sans on a responsive modular grid. Show linked recipe photos when available and use a text layout otherwise. Keep photo links in private recipe metadata.
 - **Home** — Open to a browsable grid of all recipes. Make titles, time and yield easy to scan. Offer search, filters, sorting, collections and an obvious Add Recipe action.
 - **Entry** — Paste recipe text or enter it manually. A rule-based parser identifies the title, servings, times, ingredient groups, quantities, units and ordered steps. Show an editable preview before saving. Preserve unrecognized text for review. No AI service or automatic URL import required.
 - **Sources** — An optional link or free-text credit can identify a website, cookbook, page number or personal source. Recipes must save without attribution.
@@ -25,7 +25,7 @@ Collections are manually curated groups such as “Thanksgiving Dinner” or “
 
 ## Engineering plan
 
-Use **Vite and React** in `site/`. Proposed supporting tools are TypeScript, Tailwind CSS, React Router and Vitest. Proposed services are Supabase for PostgreSQL and authentication, and Cloudflare Pages for static hosting. Aim for $0 per month. Verify current free limits before provisioning. [Supabase Free](https://supabase.com/pricing) may pause after a week of inactivity. Review [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) before deployment.
+Use **Next.js and JavaScript** in `site/` with Tailwind CSS, shadcn/ui and Node tests. Supabase provides PostgreSQL and authentication. Cloudflare Pages is proposed for static hosting. Aim for $0 per month. Review [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) before deployment.
 
 ### Data and privacy
 
@@ -48,7 +48,7 @@ Preserve the shared Robot sandbox, project launcher, project instructions and Gi
 ## Delivery checklist
 
 - [ ] **Design review.** Prototype the grid and recipe detail with fictional data. Check long titles, long ingredient lists and narrow screens. Get design feedback before implementation.
-- [ ] **Foundation.** Replace the demo in `site/`, configure Vite, React and tests, and update documentation. Review tracked files for private content before creating and publishing the public repository.
+- [x] **Foundation.** Configure Next.js, JavaScript, shadcn/ui and offline tests. Keep private content out of the public repository.
 - [ ] **Interface.** Build responsive routes for login, grid, detail, add/edit, collections and settings. Include empty, loading and error states.
 - [ ] **Private storage.** Add migrations, authentication, recovery, access policies, recipe editing and cross-device persistence.
 - [ ] **Entry and discovery.** Test pasted and manual recipes, missing sources, section headings, fractions, collections and both ingredient match modes.

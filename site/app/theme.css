@@ -1,0 +1,80 @@
+@import "tailwindcss" source(none);
+@source "../components";
+@source "./*.jsx";
+
+@theme {
+  --color-background: #faf8f3;
+  --color-foreground: #292720;
+  --color-card: #fffefb;
+  --color-card-foreground: #292720;
+  --color-primary: #932d24;
+  --color-primary-foreground: white;
+  --color-muted: #f1eee6;
+  --color-muted-foreground: #696459;
+  --color-input: #d6d1c7;
+  --color-border: #e0dcd2;
+  --color-ring: #aa493e;
+  --color-accent: #f4eae4;
+  --color-accent-foreground: #80221a;
+}
+@theme inline {
+  --font-sans: var(--zalando), Arial, sans-serif;
+}
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans bg-background text-foreground antialiased; overflow-wrap:anywhere }
+  button,select { cursor:pointer }
+  h1,h2 { @apply font-bold tracking-tight; text-wrap:balance }
+  h1 { font-size:clamp(2.25rem,5vw,4.5rem); line-height:1; letter-spacing:-.045em }
+  a:focus-visible { outline: 2px solid var(--color-ring); outline-offset:4px }
+  input { accent-color:var(--color-primary) }
+}
+
+/* Four-column card modules share one grid with the filters and detail view. */
+.page {
+  --columns:4;
+  --gutter:1rem;
+  max-width:82rem;
+  margin-inline:auto;
+  padding-inline:clamp(1rem,4vw,4rem);
+}
+.modules {
+  display:grid;
+  grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  column-gap:var(--gutter);
+  row-gap:1rem;
+}
+.modules > * { min-width:0; grid-column:1/-1 }
+.filters { margin-bottom:2rem }
+.filters select { grid-column:span 2; width:100%; min-width:0 }
+.catalog { row-gap:2rem }
+.catalog > a { grid-column:span 4 }
+.dish-photo { display:block; width:100%; height:auto }
+.catalog .dish-photo { aspect-ratio:3/2; object-fit:contain }
+.dish-title { font-size:1.5rem; line-height:1.75rem; letter-spacing:-.025em }
+.catalog [data-slot=card]:not(:has(img)) {
+  min-height:12rem;
+}
+.catalog [data-slot=card]:not(:has(img)) .dish-title {
+  font-size:2rem;
+  line-height:2.25rem;
+}
+.lead { margin-block:1.5rem 2rem; align-items:start }
+.directions { row-gap:2rem }
+@media(min-width:44rem) {
+  .page { --columns:8; --gutter:1.5rem }
+  .filters label { grid-column:span 4 }
+  .lead:has(img) > * { grid-column:span 4 }
+  .lead:not(:has(img)) > div { grid-column:1/-2 }
+  .directions > :first-child { grid-column:span 3 }
+  .directions > :last-child { grid-column:span 5 }
+}
+@media(min-width:64rem) {
+  .page { --columns:12 }
+  .filters label { grid-column:span 6 }
+  .filters select { grid-column:span 3 }
+  .lead:has(img) > * { grid-column:span 6 }
+  .lead:not(:has(img)) > div { grid-column:span 8 }
+  .directions > :first-child { grid-column:span 4 }
+  .directions > :last-child { grid-column:6/-1 }
+}
