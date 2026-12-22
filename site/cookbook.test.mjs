@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
-import {login,logout,load,matching,photoSources} from './lib/cookbook.mjs'
+import {login,logout,load,loadCollections,applyChange,saveChange,matching,photoSources} from './lib/cookbook.mjs'
 import {samples} from './lib/samples.js'
 
 test('photo sizes fall back to each other and missing links stay text-only',()=>{
@@ -81,4 +81,33 @@ test('worker ignores external requests, private data and form submissions',()=>{
   assert.equal(count,0)
   check(origin+'/')
   assert.equal(count,1)
+})
+
+test('empty collections load independently and writes use authenticated RPC',async t=>{
+  const empty = {id:'a',name:'Lunch'}
+  const change = {kind:'delete',id:'a'}
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    assert.equal(options.headers.Authorization,'Bearer test')
+    if (url.includes('/collections?')) return Response.json([empty])
+    assert.ok(url.endsWith('/rpc/change_cookbook'))
+    assert.deepEqual(JSON.parse(options.body),{change})
+    return new Response(null,{status:200})
+  })
+  assert.deepEqual(await loadCollections('test',()=>false),[empty])
+  await saveChange('test',change)
+})
+
+test('rename, replace membership and delete keep all recipes and other groups',()=>{
+  const start = {rows:samples,collections:[]}
+  const added = applyChange(start,{kind:'new',id:'a',name:'Lunch',ids:[]})
+  const recipe = {id:'b',title:'Soup',ingredients:[{original_line:'leek'}]}
+  const saved = applyChange(added,{kind:'recipe',recipe,ids:['a']})
+  assert.equal(matching(saved.rows,'leek','Lunch','title')[0].id,'b')
+  const edited = applyChange(saved,{kind:'edit',id:'a',name:'Dinner',ids:[samples[0].id]})
+  assert.deepEqual(edited.rows[0].groups,[])
+  assert.deepEqual(edited.rows[1].groups,['Weeknight','Dinner'])
+  const deleted = applyChange(edited,{kind:'delete',id:'a'})
+  assert.deepEqual(deleted.collections,[])
+  assert.deepEqual(deleted.rows.slice(1),samples)
+  assert.equal(deleted.rows.length,samples.length+1)
 })

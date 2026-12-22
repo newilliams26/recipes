@@ -78,3 +78,27 @@
   .directions > :first-child { grid-column:span 4 }
   .directions > :last-child { grid-column:6/-1 }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-background: #191815;
+    --color-foreground: #f6f1e8;
+    --color-card: #24221e;
+    --color-card-foreground: #f6f1e8;
+    --color-primary: #ffa699;
+    --color-primary-foreground: #41130d;
+    --color-muted: #312e28;
+    --color-muted-foreground: #c5bfb4;
+    --color-input: #746e64;
+    --color-border: #514b43;
+    --color-ring: #ffb2a5;
+    --color-accent: #432e28;
+    --color-accent-foreground: #ffd2c9;
+  }
+}
+
+.editor label:not(.flex) { display:grid; gap:.4rem; min-width:0 }
+.editor textarea, .editor select {
+  @apply w-full rounded-md border border-input bg-card p-2;
+}

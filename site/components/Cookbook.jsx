@@ -5,13 +5,18 @@ import { BookOpen, ArrowRight, LogOut, WifiOff } from 'lucide-react'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from './ui/card'
-import { login, logout, savedToken, storageKey, load } from '../lib/cookbook.mjs'
+import { login, logout, savedToken, storageKey, load, loadCollections, saveChange } from '../lib/cookbook.mjs'
 import { samples } from '../lib/samples'
 import Library from './Library'
 
+const sampleBook = {
+  rows:samples,
+  collections:[...new Set(samples.flatMap(r=>r.groups))].map(name=>({id:name,name}))
+}
+
 export default function Cookbook() {
   const [screen, setScreen] = useState('login')
-  const [rows,setRows] = useState([])
+  const [book,setBook] = useState(null)
   const [message,setMessage] = useState('')
   const [ready,setReady] = useState(false)
   const token = useRef(null)
@@ -25,7 +30,7 @@ export default function Cookbook() {
       token.current = null
       try { localStorage.removeItem(storageKey) } catch {}
     }
-    setRows([])
+    setBook(null)
     setScreen('login')
     setMessage(reason)
     if(location.hash) location.replace('#')
@@ -46,9 +51,11 @@ export default function Cookbook() {
           else localStorage.removeItem(storageKey)
         } catch { /* Sign-in still works without device storage. */ }
       }
-      const data = await load(token.current,stale)
+      const [rows,collections] = await Promise.all([
+        load(token.current,stale), loadCollections(token.current,stale)
+      ])
       if(stale()) return
-      setRows(data)
+      setBook({rows,collections})
       setScreen('library')
     } catch(error) {
       if(stale()) return
@@ -110,7 +117,8 @@ export default function Cookbook() {
       </Card>}
       {screen==='loading' && <p role="status" className="py-12">Opening your cookbook…</p>}
       {screen==='error' && <div className="space-y-4 py-12"><p role="alert">{message}</p><Button onClick={()=>open()}>Try again</Button></div>}
-      {(screen==='library'||demo) && <Library rows={demo?samples:rows} demo={demo}/>}
+      {(screen==='library'||demo) && <Library initial={demo?sampleBook:book} demo={demo}
+        save={demo?null:change=>saveChange(token.current,change)}/>}
     </main>
   </div>
 }

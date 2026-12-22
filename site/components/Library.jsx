@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+import Editor from "./Editor"
 import { Search, Clock, Users, ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Card, CardTitle, CardContent, CardFooter } from './ui/card'
 import { Input } from './ui/input'
 import { Button } from './ui/button'
-import { matching, photoSources } from '../lib/cookbook.mjs'
+import { applyChange, matching, photoSources } from '../lib/cookbook.mjs'
 
 function Photo({recipe,detail=false}) {
   const [attempt,setAttempt] = useState(0)
@@ -22,7 +23,10 @@ function Metadata({recipe}) {
 
 const selectStyle = 'h-10 max-w-full rounded-md border bg-card px-3 text-sm shadow-xs'
 
-export default function Library({rows,demo}) {
+export default function Library({initial,demo,save}) {
+  const [book,setBook] = useState(initial)
+  const {rows,collections} = book
+  const [editor,setEditor] = useState(null)
   const [query,setQuery] = useState('')
   const [group,setGroup] = useState('')
   const [sort,setSort] = useState('title')
@@ -43,10 +47,25 @@ export default function Library({rows,demo}) {
   },[])
   const selected = rows.find(r=>r.id===id)
   if(selected) return <Detail key={selected.id} recipe={selected}/>
-  const groups = [...new Set(rows.flatMap(r=>r.groups))].sort()
+  const groups = collections.map(c=>c.name).sort()
+  function commit(change) {
+    setBook(applyChange(book,change))
+    setEditor(null)
+    setQuery('')
+    setGroup(change.name || '')
+    if (change.recipe) location.hash = change.recipe.id
+  }
   const results = matching(rows,query,group,sort)
   return <>
     {demo && <h1 className="mb-6">Sample recipes</h1>}
+    {demo && <p className="mb-4 text-sm text-muted-foreground">Sample changes last until you exit or reload.</p>}
+    <div className="mb-5 flex flex-wrap gap-2">
+      <Button onClick={()=>setEditor('recipe')}>Add recipe</Button>
+      <Button variant="outline" onClick={()=>setEditor('new')}>New collection</Button>
+      {!!groups.length && <Button variant="outline" onClick={()=>setEditor('edit')}>Edit collections</Button>}
+    </div>
+    {editor && <Editor mode={editor} book={book} group={group} save={save}
+      close={()=>setEditor(null)} commit={commit}/>}
     <div className="modules filters">
       <label className="relative min-w-0">
         <Search className="absolute top-3 left-3 size-4 text-muted-foreground"/>
